@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TRM Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background: #0d1117;
+            color: #e6edf3;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            padding-bottom: 400px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2332 0%, #0d1117 100%);
+            border-bottom: 2px solid #f97316;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 11px;
+            color: #7d8590;
+        }
+
+        header .tag {
+            font-size: 10px;
+            color: #f97316;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .content {
+            padding: 16px;
+        }
+
+        .nav-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #161b22;
+            border-top: 1px solid #30363d;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 101;
+        }
+
+        .nav-bottom button {
+            background: none;
+            border: none;
+            color: #7d8590;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 8px;
+            transition: color 0.2s;
+        }
+
+        .nav-bottom button.active {
+            color: #f97316;
+        }
+
+        .input-field {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #e6edf3;
+            padding: 10px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .btn {
+            background: #f97316;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            width: 100%;
+            font-family: 'Courier New', monospace;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: #ff9d3d;
+        }
+
+        .btn.secondary {
+            background: #161b22;
+            color: #58a6ff;
+            border: 1px solid #30363d;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card.warning {
+            background: #2d1f00;
+            border-color: #f97316;
+        }
+
+        .kpi {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .kpi.alt {
+            background: #0d1f2d;
+            border-color: #1d3a5c;
+        }
+
+        .kpi.gold {
+            background: #1a1a0d;
+            border-color: #3d3d00;
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            color: #7d8590;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .kpi-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+
+        .kpi.gold .kpi-value {
+            color: #e3b341;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: #f97316;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            font-size: 11px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #30363d;
+            color: #7d8590;
+            font-weight: 400;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #21262d;
+            color: #adbac7;
+        }
+
+        .reminder {
+            background: #162318;
+            border: 1px solid #2ea043;
+            border-left: 4px solid #2ea043;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .reminder-text {
+            font-size: 12px;
+            color: #adbac7;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #7d8590;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .entry-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 30px;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .item-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .del-btn {
+            background: none;
+            border: none;
+            color: #7d8590;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        .month-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .month-btn {
+            background: transparent;
+            border: 1px solid #30363d;
+            color: #7d8590;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .month-btn.active {
+            background: #f97316;
+            color: #000;
+            border-color: #f97316;
+            font-weight: 700;
+        }
+
+        .chauffeur-row {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .chauffeur-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e6edf3;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chauffeur-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .chauffeur-stat {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .chauffeur-stat-label {
+            color: #7d8590;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .chauffeur-stat-value {
+            color: #e6edf3;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .chauffeur-salary {
+            background: #1a1a0d;
+            border: 1px solid #3d3d00;
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .chauffeur-salary-label {
+            color: #7d8590;
+        }
+
+        .chauffeur-salary-value {
+            color: #e3b341;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .chauffeur-anciennete {
+            font-size: 10px;
+            color: #7d8590;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #30363d;
+        }
+
+        .historique-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .historique-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #e6edf3;
+        }
+
+        .historique-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .historique-actions button {
+            padding: 6px 12px;
+            font-size: 11px;
+            border: 1px solid #30363d;
+            background: transparent;
+            color: #7d8590;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+
+        .historique-actions button:hover {
+            background: #0d1117;
+        }
+
+        .historique-actions button.delete {
+            color: #da3633;
+            border-color: #da3633;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="tag">■ TABLEAU DE BORD</div>
+        <h1>TRM — Gestion quotidienne</h1>
+        <div class="subtitle" id="today-date"></div>
+    </header>
+
+    <div class="container content">
+        <div id="saisie" class="section">
+            <div id="reminder" class="reminder">
+                <div class="reminder-text">🔔 Pensez à renseigner les chauffeurs, plaques et présences du jour.</div>
+                <button class="close-btn" onclick="document.getElementById('reminder').style.display='none'">×</button>
+            </div>
+
+            <div class="section-title">SAISIE DU JOUR</div>
+            
+            <div id="today-info" class="card warning"></div>
+
+            <div class="row">
+                <div class="kpi alt">
+                    <div class="kpi-label">CA DU JOUR</div>
+                    <div class="kpi-value" id="ca-jour">0 €</div>
+                </div>
+                <div class="kpi gold">
+                    <div class="kpi-label">SALAIRES</div>
+                    <div class="kpi-value" id="salaire-jour">0 €</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 11px; color: #7d8590; display: block; margin-bottom: 8px; letter-spacing: 1px;">CHAUFFEURS</label>
+                <div id="entries-container"></div>
+                <button class="btn" style="background: transparent; border: 1px dashed #30363d; color: #7d8590;" onclick="addDriver()">+ Ajouter une ligne</button>
+            </div>
+
+            <button class="btn" onclick="saveDay()">ENREGISTRER LA JOURNÉE</button>
+        </div>
+
+        <div id="salaires" class="section hidden">
+            <div class="section-title">💶 SALAIRES</div>
+            <div style="font-size: 11px; color: #7d8590; margin-bottom: 16px;">75 € / jour (lun–sam) · 100 € / jour (dim & fériés)</div>
+            <div id="chauffeurs-list"></div>
+        </div>
+
+        <div id="essence" class="section hidden">
+            <div class="section-title">⛽ ESSENCE</div>
+
+            <div class="card">
+                <div style="margin-bottom: 12px;">
+                    <label style="display: block; font-size: 10px; color: #7d8590; margin-bottom: 4px;">DATE</label>
+                    <input type="date" id="essence-date" class="input-field" style="margin-bottom: 0;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display: block; font-size: 10px; color: #7d8590; margin-bottom: 4px;">MONTANT (€)</label>
+                    <input type="number" id="essence-montant" class="input-field" placeholder="ex: 320" style="margin-bottom: 0;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display: block; font-size: 10px; color: #7d8590; margin-bottom: 4px;">PLAQUE</label>
+                    <select id="essence-plaque" class="input-field" style="margin-bottom: 0;">
+                        <option value="">Sélectionner une plaque</option>
+                        <option value="BC-269-KY">🚛 BC-269-KY</option>
+                        <option value="BT-023-NE">🚛 BT-023-NE</option>
+                        <option value="EV-305-VQ">🚛 EV-305-VQ</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="saveEssence()">AJOUTER</button>
+            </div>
+
+            <div style="font-size: 12px; color: #f97316; margin-bottom: 12px; font-weight: 700;">
+                Total : <span id="essence-total">0 €</span>
+            </div>
+            <div id="essence-list"></div>
+        </div>
+
+        <div id="historique" class="section hidden">
+            <div class="section-title">📅 HISTORIQUE DES JOURNÉES</div>
+            <div id="historique-list"></div>
+        </div>
+
+        <div id="bilan" class="section hidden">
+            <div class="section-title">📊 BILAN MENSUEL</div>
+            
+            <div class="month-selector" id="month-selector"></div>
+
+            <div class="row-3">
+                <div class="kpi">
+                    <div class="kpi-label">JOURS ENREGISTRÉS</div>
+                    <div class="kpi-value" id="bilan-jours">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">TOURNÉES TOTALES</div>
+                    <div class="kpi-value" id="bilan-tournees">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">DIM / FÉRIÉS</div>
+                    <div class="kpi-value" id="bilan-speciales">0</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="kpi alt">
+                    <div class="kpi-label">CA RECENSÉ HT</div>
+                    <div class="kpi-value" id="bilan-ca">0 €</div>
+                </div>
+                <div class="kpi gold">
+                    <div class="kpi-label">SALAIRES TOTAUX</div>
+                    <div class="kpi-value" id="bilan-salaires">0 €</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 12px; color: #7d8590; margin-bottom: 12px; letter-spacing: 1px;">DÉTAIL CA</div>
+                <div style="font-size: 11px; color: #7d8590;">
+                    <div style="margin-bottom: 8px;">
+                        Lun-Sam: <span style="color: #e6edf3; font-weight: 700;" id="detail-normal">0 × 200 €</span>
+                    </div>
+                    <div>
+                        Dim/Fériés: <span style="color: #f97316; font-weight: 700;" id="detail-special">0 × 240 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi" style="background: #1a1a0d; border-color: #3d3200;">
+                <div class="kpi-label">CARBURANT</div>
+                <div class="kpi-value" style="color: #f97316;" id="bilan-essence">0 €</div>
+            </div>
+        </div>
+
+        <div id="donnees" class="section hidden">
+            <div class="section-title">💾 DONNÉES & EXPORT</div>
+            <button class="btn secondary" onclick="exportData()">📥 Exporter en JSON</button>
+            <div style="margin-top: 16px; font-size: 12px; color: #7d8590;">
+                <div>📋 Journées: <span id="count-journees" style="color: #e6edf3; font-weight: 700;">0</span></div>
+                <div>👥 Chauffeurs: <span id="count-chauffeurs" style="color: #e6edf3; font-weight: 700;">0</span></div>
+                <div>⛽ Essence: <span id="count-essence" style="color: #e6edf3; font-weight: 700;">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bottom">
+        <button class="active" onclick="switchTab('saisie')">📋</button>
+        <button onclick="switchTab('salaires')">💶</button>
+        <button onclick="switchTab('essence')">⛽</button>
+        <button onclick="switchTab('historique')">📅</button>
+        <button onclick="switchTab('bilan')">📊</button>
+        <button onclick="switchTab('donnees')">💾</button>
+    </div>
+
+    <script>
+        const DB_NAME = 'TRM_Database';
+        let db;
+
+        async function initDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onerror = () => reject(req.error);
+                req.onsuccess = () => {
+                    db = req.result;
+                    resolve();
+                };
+                req.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains('journees')) {
+                        database.createObjectStore('journees', { keyPath: 'date' });
+                    }
+                    if (!database.objectStoreNames.contains('chauffeurs')) {
+                        database.createObjectStore('chauffeurs', { keyPath: 'nom' });
+                    }
+                    if (!database.objectStoreNames.contains('essence')) {
+                        database.createObjectStore('essence', { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+            });
+        }
+
+        async function saveData(store, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([store], 'readwrite');
+                const s = tx.objectStore(store);
+                s.put(data);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getData(store, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([store], 'readonly');
+                const s = tx.objectStore(store);
+                const req = s.get(key);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function getAllData(store) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([store], 'readonly');
+                const s = tx.objectStore(store);
+                const req = s.getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteData(store, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([store], 'readwrite');
+                const s = tx.objectStore(store);
+                s.delete(key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function getTodayKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getJoursFeries(year) {
+            const g = year % 19, c = Math.floor(year / 100);
+            const h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30;
+            const i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11));
+            const j = (year + Math.floor(year / 4) + i + 2 - c + Math.floor(c / 4)) % 7;
+            const l = i - j;
+            const mp = 3 + Math.floor((l + 40) / 44);
+            const jp = l + 28 - 31 * Math.floor(mp / 4);
+            const paques = new Date(year, mp - 1, jp);
+            const fmt = d => d.toISOString().slice(0, 10);
+            const add = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+            return new Set([
+                year + '-01-01', fmt(add(paques, 1)), year + '-05-01', year + '-05-08',
+                fmt(add(paques, 39)), fmt(add(paques, 50)), year + '-07-14',
+                year + '-08-15', year + '-11-01', year + '-11-11', year + '-12-25',
+            ]);
+        }
+
+        function isSundayOrHoliday(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            return d.getDay() === 0 || getJoursFeries(d.getFullYear()).has(dateStr);
+        }
+
+        function labelJour(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            if (getJoursFeries(d.getFullYear()).has(dateStr)) return 'Jour férié';
+            if (d.getDay() === 0) return 'Dimanche';
+            return null;
+        }
+
+        function tarif(dateStr) {
+            return isSundayOrHoliday(dateStr) ? 240 : 200;
+        }
+
+        function salaireDuJour(dateStr) {
+            return isSundayOrHoliday(dateStr) ? 100 : 75;
+        }
+
+        let state = {
+            today: getTodayKey(),
+            selectedMonth: getTodayKey().slice(0, 7),
+            entries: [{ nom: '', plaque: '', present: true }],
+            chauffeursList: [],
+            essence: [],
+            journees: [],
+            allJournees: []
+        };
+
+        const PLAQUES = ['BC-269-KY', 'BT-023-NE', 'EV-305-VQ'];
+
+        function switchTab(tab) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(tab).classList.remove('hidden');
+            document.querySelectorAll('.nav-bottom button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            if (tab === 'bilan') updateBilan();
+        }
+
+        function updateUI() {
+            updateTodayInfo();
+            updateEntries();
+            updateKPI();
+            updateChauffeursList();
+            updateEssence();
+            updateHistorique();
+            updateCounts();
+            buildMonthSelector();
+        }
+
+        function updateTodayInfo() {
+            const today = state.today;
+            const label = labelJour(today);
+            const t = tarif(today);
+            const s = salaireDuJour(today);
+            const special = isSundayOrHoliday(today);
+            const d = new Date(today + 'T12:00:00');
+            document.getElementById('today-date').innerHTML = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + (label ? ' • ' + label : '');
+            const card = document.getElementById('today-info');
+            card.style.background = special ? '#2d1f00' : '#161b22';
+            card.style.borderColor = special ? '#f97316' : '#30363d';
+            card.style.color = special ? '#f97316' : '#7d8590';
+            card.innerHTML = special ? '⭐ Tarif majoré : ' + t + ' € HT / tournée — Salaire : ' + s + ' € / chauffeur (' + label + ')' : 'Tarif standard : ' + t + ' € HT / tournée — Salaire : ' + s + ' € / chauffeur';
+        }
+
+        function updateEntries() {
+            const container = document.getElementById('entries-container');
+            container.innerHTML = state.entries.map((e, i) => {
+                const availableChauffeursNames = state.chauffeursList.map(c => c.nom);
+                const usedChauffeurs = state.entries.map((entry, idx) => idx !== i && entry.nom ? entry.nom : null).filter(x => x !== null);
+                const usedPlaques = state.entries.map((entry, idx) => idx !== i && entry.plaque ? entry.plaque : null).filter(x => x !== null);
+                const availableChauffeurs = availableChauffeursNames.filter(c => !usedChauffeurs.includes(c));
+                const availablePlaques = PLAQUES.filter(p => !usedPlaques.includes(p));
+                
+                let html = '<div class="entry-row"><select class="input-field" data-index="' + i + '" data-field="nom" style="margin-bottom: 0; font-size: 11px; padding: 6px;"><option value="">Chauffeur</option>';
+                if (e.nom) html += '<option value="' + e.nom + '" selected>👤 ' + e.nom + '</option>';
+                availableChauffeurs.forEach(c => { html += '<option value="' + c + '">👤 ' + c + '</option>'; });
+                html += '</select><select class="input-field" data-index="' + i + '" data-field="plaque" style="margin-bottom: 0; font-size: 11px; padding: 6px;"><option value="">Plaque</option>';
+                if (e.plaque) html += '<option value="' + e.plaque + '" selected>🚛 ' + e.plaque + '</option>';
+                availablePlaques.forEach(p => { html += '<option value="' + p + '">🚛 ' + p + '</option>'; });
+                html += '</select><button onclick="removeEntry(' + i + ')" style="background: transparent; border: 1px solid #30363d; border-radius: 4px; color: #7d8590; cursor: pointer; height: 32px;">−</button></div>';
+                return html;
+            }).join('');
+            
+            // Attacher les event listeners
+            document.querySelectorAll('.entry-row select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const index = this.getAttribute('data-index');
+                    const field = this.getAttribute('data-field');
+                    updateEntry(index, field, this.value);
+                });
+            });
+        }
+
+        function updateEntry(i, field, value) {
+            state.entries[i][field] = value;
+            updateEntries();
+            updateKPI();
+        }
+
+        function removeEntry(i) {
+            state.entries.splice(i, 1);
+            updateUI();
+        }
+
+        function addDriver() {
+            state.entries.push({ nom: '', plaque: '', present: true });
+            updateEntries();
+        }
+
+        function updateKPI() {
+            const today = state.today;
+            const t = tarif(today);
+            const s = salaireDuJour(today);
+            const presentCount = state.entries.filter(e => e.present && e.nom.trim()).length;
+            const caJour = presentCount * t;
+            const salaireJour = presentCount * s;
+            document.getElementById('ca-jour').innerHTML = caJour + ' €';
+            document.getElementById('salaire-jour').innerHTML = salaireJour + ' €';
+        }
+
+        function updateChauffeursList() {
+            const list = document.getElementById('chauffeurs-list');
+            let html = '<div style="margin-bottom: 16px;"><label style="font-size: 11px; color: #7d8590; display: block; margin-bottom: 12px; letter-spacing: 1px;">AJOUTER UN CHAUFFEUR</label>' +
+                '<div style="display: flex; gap: 8px; margin-bottom: 16px;">' +
+                '<input type="text" id="newChauffeur" class="input-field" placeholder="Prénom Nom" style="flex: 1; margin-bottom: 0;">' +
+                '<button class="btn" style="width: auto; padding: 10px 16px; margin-top: 0; margin-bottom: 0;" onclick="addChauffeur()">+</button>' +
+                '</div>' +
+                '<label style="font-size: 11px; color: #7d8590; display: block; margin-bottom: 12px; letter-spacing: 1px;">CHAUFFEURS ENREGISTRÉS</label></div>';
+            
+            state.chauffeursList.forEach(c => {
+                const stats = calculateChauffeurStats(c.nom, c.dateAdded);
+                html += stats;
+            });
+            
+            list.innerHTML = html;
+            
+            // Attacher les event listeners pour les boutons delete
+            document.querySelectorAll('[data-chauffeur]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nom = this.getAttribute('data-chauffeur');
+                    deleteChauffeur(nom);
+                });
+            });
+        }
+
+        function calculateChauffeurStats(nom, dateAdded) {
+            const monthKey = state.today.slice(0, 7);
+            const monthJournees = state.allJournees.filter(j => j.date.startsWith(monthKey));
+            
+            let joursNormaux = 0, joursDimanche = 0;
+            monthJournees.forEach(j => {
+                const entry = j.entries.find(e => e.nom === nom);
+                if (entry && entry.present) {
+                    if (isSundayOrHoliday(j.date)) {
+                        joursDimanche++;
+                    } else {
+                        joursNormaux++;
+                    }
+                }
+            });
+            
+            const salaireMois = (joursNormaux * 75) + (joursDimanche * 100);
+            
+            let premiereJournee = null;
+            const allSortedJournees = state.allJournees.slice().sort((a, b) => a.date.localeCompare(b.date));
+            for (let j of allSortedJournees) {
+                const entry = j.entries.find(e => e.nom === nom);
+                if (entry && entry.present) {
+                    premiereJournee = j.date;
+                    break;
+                }
+            }
+            
+            const dateReference = premiereJournee || dateAdded;
+            const dateObj = new Date(dateReference + 'T00:00:00');
+            const maintenant = new Date();
+            const anciennete = Math.floor((maintenant - dateObj) / (1000 * 60 * 60 * 24));
+            
+            let ancienneteStr = '';
+            if (anciennete < 1) {
+                ancienneteStr = 'Nouveau';
+            } else if (anciennete < 30) {
+                ancienneteStr = anciennete + ' jour' + (anciennete > 1 ? 's' : '');
+            } else if (anciennete < 365) {
+                const mois = Math.floor(anciennete / 30);
+                ancienneteStr = mois + ' mois';
+            } else {
+                const ans = Math.floor(anciennete / 365);
+                ancienneteStr = ans + ' an' + (ans > 1 ? 's' : '');
+            }
+            
+            const deleteBtn = '<button class="del-btn" data-chauffeur="' + nom + '" style="background: none; border: none; color: #7d8590; cursor: pointer; font-size: 14px; padding: 0;">×</button>';
+            
+            return '<div class="chauffeur-row">' +
+                '<div class="chauffeur-name"><span>👤 ' + nom + '</span>' + deleteBtn + '</div>' +
+                '<div class="chauffeur-stats">' +
+                '<div class="chauffeur-stat"><div class="chauffeur-stat-label">JOURS NORMAUX</div><div class="chauffeur-stat-value">' + joursNormaux + '</div></div>' +
+                '<div class="chauffeur-stat"><div class="chauffeur-stat-label">DIM/FÉRIÉS</div><div class="chauffeur-stat-value" style="color: #f97316;">' + joursDimanche + '</div></div>' +
+                '<div class="chauffeur-stat"><div class="chauffeur-stat-label">CALCUL</div><div class="chauffeur-stat-value" style="font-size: 11px;">' + joursNormaux + '×75 + ' + joursDimanche + '×100</div></div>' +
+                '</div>' +
+                '<div class="chauffeur-salary"><span class="chauffeur-salary-label">SALAIRE MOIS:</span><span class="chauffeur-salary-value">' + salaireMois + ' €</span></div>' +
+                '<div class="chauffeur-anciennete">📅 Depuis le ' + dateReference + ' (' + ancienneteStr + ')</div>' +
+                '</div>';
+        }
+
+        function updateEssence() {
+            const list = document.getElementById('essence-list');
+            const total = state.essence.reduce((s, e) => s + (e.montant || 0), 0);
+            document.getElementById('essence-total').innerHTML = total + ' €';
+            list.innerHTML = state.essence.map(e => '<div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><div style="font-size: 11px;"><div>' + e.date + ' - ' + e.montant + ' €</div><div style="color: #7d8590;">' + (e.plaque || '-') + '</div></div><button class="del-btn" data-essence-id="' + e.id + '" onclick="handleDeleteEssence(this)">✕</button></div>').join('');
+            
+            // Event listeners pour delete essence
+            document.querySelectorAll('[data-essence-id]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = parseInt(this.getAttribute('data-essence-id'));
+                    deleteEssence(id);
+                });
+            });
+        }
+        
+        function handleDeleteEssence(btn) {
+            const id = parseInt(btn.getAttribute('data-essence-id'));
+            deleteEssence(id);
+        }
+
+        function updateHistorique() {
+            const list = document.getElementById('historique-list');
+            let html = '';
+            
+            state.journees.forEach(j => {
+                const label = labelJour(j.date);
+                const special = isSundayOrHoliday(j.date);
+                const d = new Date(j.date + 'T12:00:00');
+                const dateStr = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+                const entries = j.entries || [];
+                
+                html += '<div class="historique-card" style="border-color: ' + (special ? '#3d2800' : '#30363d') + ';">';
+                html += '<div class="historique-header" style="color: ' + (special ? '#f97316' : '#58a6ff') + ';">';
+                html += '<span>' + dateStr + (label ? ' (' + label + ')' : '') + '</span>';
+                html += '<div class="historique-actions">';
+                
+                // Créer les boutons avec onclick simple
+                const encodedDate = j.date;
+                html += '<button style="padding: 6px 12px; font-size: 11px; border: 1px solid #30363d; background: transparent; color: #7d8590; border-radius: 4px; cursor: pointer; font-family: Courier New, monospace;" onclick="editHisto(`' + encodedDate + '`)">✏️ Éditer</button>';
+                html += '<button style="padding: 6px 12px; font-size: 11px; border: 1px solid #da3633; background: transparent; color: #da3633; border-radius: 4px; cursor: pointer; font-family: Courier New, monospace;" onclick="deleteHisto(`' + encodedDate + '`)">🗑️ Supprimer</button>';
+                
+                html += '</div>';
+                html += '</div>';
+                html += '<div style="font-size: 11px; color: #7d8590; margin-bottom: 10px;">CA: ' + (j.ca || 0) + '€ | Salaires: ' + (j.presentCount || 0) + ' × ' + (j.salaireDuJour || 0) + '€ | ' + (j.presentCount || 0) + ' présents</div>';
+                html += '<div style="font-size: 10px; color: #7d8590; margin-bottom: 10px;">CHAUFFEURS:</div>';
+                html += '<div style="display: grid; grid-template-columns: 1fr 80px 30px; gap: 8px; font-size: 11px;">';
+                
+                entries.filter(e => e.nom).forEach(e => {
+                    html += '<div style="color: ' + (e.present ? '#2ea043' : '#da3633') + ';">' + e.nom + '</div>';
+                    html += '<div style="text-align: center; color: #7d8590;">' + (e.plaque || '-') + '</div>';
+                    html += '<div style="text-align: center;">' + (e.present ? '✓' : '✗') + '</div>';
+                });
+                
+                html += '</div>';
+                html += '</div>';
+            });
+            
+            list.innerHTML = html;
+        }
+        
+        function editHisto(date) {
+            alert('✏️ Édition journée du ' + date + ' - À toi de gérer !');
+        }
+        
+        function deleteHisto(date) {
+            if (confirm('Supprimer la journée du ' + date + ' ?')) {
+                deleteJournee(date);
+            }
+        }
+
+        function buildMonthSelector() {
+            const months = [...new Set(state.allJournees.map(j => j.date.slice(0, 7)))].sort().reverse();
+            if (!months.includes(state.selectedMonth)) months.unshift(state.selectedMonth);
+            const selector = document.getElementById('month-selector');
+            selector.innerHTML = months.map(m => '<button class="month-btn ' + (m === state.selectedMonth ? 'active' : '') + '" data-month="' + m + '">' + m + '</button>').join('');
+            
+            // Attacher les event listeners
+            document.querySelectorAll('[data-month]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    selectMonth(this.getAttribute('data-month'));
+                });
+            });
+        }
+
+        function selectMonth(month) {
+            state.selectedMonth = month;
+            buildMonthSelector();
+            updateBilan();
+        }
+
+        function updateBilan() {
+            const monthKey = state.selectedMonth;
+            const journees = state.allJournees.filter(j => j.date.startsWith(monthKey));
+            let totalTournees = 0, totalNormales = 0, totalSpeciales = 0, totalCA = 0;
+            journees.forEach(j => {
+                const t = j.tarif || tarif(j.date);
+                const special = j.special !== undefined ? j.special : isSundayOrHoliday(j.date);
+                const present = j.presentCount || 0;
+                totalCA += present * t;
+                if (special) totalSpeciales += present; else totalNormales += present;
+                totalTournees += present;
+            });
+            const essenceTotal = state.essence.filter(e => e.date.startsWith(monthKey)).reduce((s, e) => s + (e.montant || 0), 0);
+            document.getElementById('bilan-jours').innerHTML = journees.length;
+            document.getElementById('bilan-tournees').innerHTML = totalTournees;
+            document.getElementById('bilan-speciales').innerHTML = totalSpeciales;
+            document.getElementById('bilan-ca').innerHTML = totalCA + ' €';
+            document.getElementById('detail-normal').innerHTML = totalNormales + ' × 200 €';
+            document.getElementById('detail-special').innerHTML = totalSpeciales + ' × 240 €';
+            document.getElementById('bilan-essence').innerHTML = essenceTotal + ' €';
+            let totalSalaires = 0;
+            journees.forEach(j => {
+                const s = j.salaireDuJour || salaireDuJour(j.date);
+                const present = j.presentCount || 0;
+                totalSalaires += present * s;
+            });
+            document.getElementById('bilan-salaires').innerHTML = totalSalaires + ' €';
+        }
+
+        async function updateCounts() {
+            document.getElementById('count-journees').innerHTML = state.journees.length;
+            document.getElementById('count-chauffeurs').innerHTML = state.chauffeursList.length;
+            document.getElementById('count-essence').innerHTML = state.essence.length;
+        }
+
+        async function addChauffeur() {
+            const nom = document.getElementById('newChauffeur').value.trim();
+            if (!nom) return alert('Entrer un nom');
+            if (state.chauffeursList.some(c => c.nom === nom)) return alert('Ce chauffeur existe déjà');
+            const dateAdded = getTodayKey();
+            state.chauffeursList.push({ nom, dateAdded });
+            state.chauffeursList.sort((a, b) => a.nom.localeCompare(b.nom));
+            await saveData('chauffeurs', { nom, dateAdded });
+            document.getElementById('newChauffeur').value = '';
+            updateUI();
+        }
+
+        async function deleteChauffeur(nom) {
+            state.chauffeursList = state.chauffeursList.filter(c => c.nom !== nom);
+            await deleteData('chauffeurs', nom);
+            updateUI();
+        }
+
+        async function saveDay() {
+            const today = state.today;
+            const t = tarif(today);
+            const special = isSundayOrHoliday(today);
+            const presentCount = state.entries.filter(e => e.present && e.nom.trim()).length;
+            const caJour = presentCount * t;
+            const s = salaireDuJour(today);
+            await saveData('journees', { date: today, entries: state.entries, tarif: t, special, ca: caJour, presentCount, salaireDuJour: s });
+            await loadJournees();
+            updateUI();
+            alert('✓ Journée enregistrée !');
+        }
+
+        async function saveEssence() {
+            const montant = parseFloat(document.getElementById('essence-montant').value);
+            const date = document.getElementById('essence-date').value;
+            const plaque = document.getElementById('essence-plaque').value;
+            if (!montant || !date) return alert('Remplir montant et date');
+            if (!plaque) return alert('Sélectionner une plaque');
+            await saveData('essence', { date, montant, plaque, ts: Date.now() });
+            document.getElementById('essence-montant').value = '';
+            document.getElementById('essence-plaque').value = '';
+            await loadEssence();
+            updateUI();
+            alert('✓ Dépense carburant enregistrée !');
+        }
+
+        async function deleteEssence(id) {
+            await deleteData('essence', id);
+            await loadEssence();
+            updateUI();
+        }
+        
+        async function deleteJournee(date) {
+            await deleteData('journees', date);
+            await loadJournees();
+            updateUI();
+            alert('✓ Journée supprimée !');
+        }
+
+        async function exportData() {
+            const journees = await getAllData('journees');
+            const chauffeurs = await getAllData('chauffeurs');
+            const essence = await getAllData('essence');
+            const data = { journees, chauffeurs, essence };
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'trm-export-' + state.today + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function loadChauffeurs() {
+            const chauffeurs = await getAllData('chauffeurs');
+            state.chauffeursList = chauffeurs.map(c => ({ nom: c.nom, dateAdded: c.dateAdded || getTodayKey() })).sort((a, b) => a.nom.localeCompare(b.nom));
+        }
+
+        async function loadJournees() {
+            const all = await getAllData('journees');
+            state.allJournees = all;
+            const monthKey = state.today.slice(0, 7);
+            state.journees = all.filter(j => j.date.startsWith(monthKey)).sort((a, b) => b.date.localeCompare(a.date));
+        }
+
+        async function loadEssence() {
+            const all = await getAllData('essence');
+            const monthKey = state.today.slice(0, 7);
+            state.essence = all.filter(e => e.date.startsWith(monthKey)).sort((a, b) => b.date.localeCompare(a.date));
+        }
+
+        async function loadTodayEntry() {
+            const journee = await getData('journees', state.today);
+            if (journee) {
+                state.entries = journee.entries || [];
+            }
+        }
+
+        async function init() {
+            await initDB();
+            await loadChauffeurs();
+            await loadJournees();
+            await loadEssence();
+            await loadTodayEntry();
+            updateUI();
+            document.getElementById('essence-date').value = getTodayKey();
+        }
+
+        
+        function showMessage(msg) {
+            alert(msg);
+        }
+
+
+        init();
+    </script>
+</body>
+</html>
